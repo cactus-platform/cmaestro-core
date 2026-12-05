@@ -1,3 +1,12 @@
+# [1.9.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.8.0...v1.9.0) (2026-12-05)
+
+
+### Features
+
+* adds Change and FunctionBuild models ([00a710f](https://github.com/cactus-platform/cmaestro-core/commit/00a710f0de5e05b9fb52fa310bd1225efaf192ae))
+* adds FunctionBuildRepository ([e050973](https://github.com/cactus-platform/cmaestro-core/commit/e050973dc2e868cf5fde59ee71965dcfad8e6430))
+* adds idempotent ChangeRepository ([8f34043](https://github.com/cactus-platform/cmaestro-core/commit/8f34043ace6ed7c2ff5a20547df748358e10e110))
+
 # [1.8.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.7.0...v1.8.0) (2026-09-20)
 
 

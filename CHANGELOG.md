@@ -1,3 +1,10 @@
+# [1.12.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.11.0...v1.12.0) (2026-12-05)
+
+
+### Features
+
+* adds env manifest column to catalog releases ([0e7d447](https://github.com/cactus-platform/cmaestro-core/commit/0e7d447c49ff2c2326f41ce547026ed9bfe3624b))
+
 # [1.11.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.10.0...v1.11.0) (2026-12-05)
 
 

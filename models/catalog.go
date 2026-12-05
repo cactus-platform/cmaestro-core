@@ -44,6 +44,10 @@ type CatalogRelease struct {
 
 	VersionIDs string `json:"version_ids" gorm:"type:text"` // JSON array of uuids, order preserved
 
+	// Env is the opaque JSON of the release's environment manifests (references
+	// only, never secret values), keyed by environment name.
+	Env string `json:"env" gorm:"type:text"`
+
 	CreatedAt time.Time `json:"created_at"`
 }
 

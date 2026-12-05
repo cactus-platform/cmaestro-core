@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.10.0...v1.11.0) (2026-12-05)
+
+
+### Features
+
+* adds CatalogRepository.VersionByID ([55363a8](https://github.com/cactus-platform/cmaestro-core/commit/55363a800f26fcfc4a42cf466c7602dd8bf59a61))
+
 # [1.10.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.9.0...v1.10.0) (2026-12-05)
 
 

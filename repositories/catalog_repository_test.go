@@ -71,7 +71,7 @@ func TestCatalogWritesUseUpserts(t *testing.T) {
 	}
 
 	mock.ExpectBegin()
-	mock.ExpectExec(`INSERT INTO "catalog_releases"`).WillReturnResult(sqlmock.NewResult(1, 1))
+	mock.ExpectExec(`INSERT INTO "catalog_releases".*"env"`).WillReturnResult(sqlmock.NewResult(1, 1))
 	mock.ExpectCommit()
 	if err := r.SaveRelease(ctx, &models.CatalogRelease{ID: uuid.New()}); err != nil {
 		t.Fatal(err)

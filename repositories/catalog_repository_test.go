@@ -13,7 +13,7 @@ import (
 func TestCatalogLookupsMapNotFound(t *testing.T) {
 	c, mock := newMockClient(t)
 	r := NewCatalogRepository(c)
-	for _, table := range []string{"catalog_functions", "catalog_functions", "catalog_function_versions", "catalog_releases", "catalog_aliases"} {
+	for _, table := range []string{"catalog_functions", "catalog_functions", "catalog_function_versions", "catalog_function_versions", "catalog_releases", "catalog_aliases"} {
 		mock.ExpectQuery(`SELECT \* FROM "` + table + `"`).WillReturnRows(sqlmock.NewRows([]string{"id"}))
 	}
 	ctx := context.Background()
@@ -22,6 +22,7 @@ func TestCatalogLookupsMapNotFound(t *testing.T) {
 		func() error { _, e := r.FunctionByName(ctx, p, "f"); return e }(),
 		func() error { _, e := r.FunctionByID(ctx, p, id); return e }(),
 		func() error { _, e := r.VersionByHash(ctx, id, "h"); return e }(),
+		func() error { _, e := r.VersionByID(ctx, id); return e }(),
 		func() error { _, e := r.GetRelease(ctx, id); return e }(),
 		func() error { _, e := r.GetAlias(ctx, p, "prod"); return e }(),
 	}

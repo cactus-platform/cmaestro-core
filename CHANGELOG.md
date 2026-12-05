@@ -1,3 +1,11 @@
+# [1.10.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.9.0...v1.10.0) (2026-12-05)
+
+
+### Features
+
+* adds catalog models for functions, versions, releases and aliases ([ab6459b](https://github.com/cactus-platform/cmaestro-core/commit/ab6459b2c9d35ba9fa99db7a992a38ac1640d8a1))
+* adds CatalogRepository with idempotent writes ([da7b7ea](https://github.com/cactus-platform/cmaestro-core/commit/da7b7eab1fbddcb48a6a5ab3d4744ad7a85b5c6a))
+
 # [1.9.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.8.0...v1.9.0) (2026-12-05)
 
 

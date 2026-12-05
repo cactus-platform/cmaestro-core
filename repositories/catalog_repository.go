@@ -20,6 +20,8 @@ type CatalogRepository interface {
 	SaveFunction(ctx context.Context, f *models.CatalogFunction) error
 
 	VersionByHash(ctx context.Context, functionID uuid.UUID, hash string) (*models.CatalogFunctionVersion, error)
+	// VersionByID loads one function version by its id.
+	VersionByID(ctx context.Context, id uuid.UUID) (*models.CatalogFunctionVersion, error)
 	// SaveVersion is idempotent per (function, content hash).
 	SaveVersion(ctx context.Context, v *models.CatalogFunctionVersion) error
 
@@ -70,6 +72,10 @@ func (r *CatalogRepositoryImpl) SaveFunction(ctx context.Context, f *models.Cata
 
 func (r *CatalogRepositoryImpl) VersionByHash(ctx context.Context, functionID uuid.UUID, hash string) (*models.CatalogFunctionVersion, error) {
 	return take(r.db.WithContext(ctx), &models.CatalogFunctionVersion{}, "function_id = ? AND content_hash = ?", functionID, hash)
+}
+
+func (r *CatalogRepositoryImpl) VersionByID(ctx context.Context, id uuid.UUID) (*models.CatalogFunctionVersion, error) {
+	return take(r.db.WithContext(ctx), &models.CatalogFunctionVersion{}, "id = ?", id)
 }
 
 func (r *CatalogRepositoryImpl) SaveVersion(ctx context.Context, v *models.CatalogFunctionVersion) error {

@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.13.0...v1.14.0) (2026-12-06)
+
+
+### Features
+
+* adds alias deletion to the catalog repository ([365d2aa](https://github.com/cactus-platform/cmaestro-core/commit/365d2aa92760fe9145cc8ea39cf4837c92f66d56))
+
 # [1.13.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.12.0...v1.13.0) (2026-12-06)
 
 

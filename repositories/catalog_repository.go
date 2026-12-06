@@ -31,6 +31,9 @@ type CatalogRepository interface {
 	GetAlias(ctx context.Context, projectID uuid.UUID, name string) (*models.CatalogAlias, error)
 	// SaveAlias inserts or moves an alias by (project, name).
 	SaveAlias(ctx context.Context, a *models.CatalogAlias) error
+	// DeleteAlias removes an alias by (project, name). Removing an alias that does
+	// not exist is not an error, so retirement is idempotent.
+	DeleteAlias(ctx context.Context, projectID uuid.UUID, name string) error
 }
 
 type CatalogRepositoryImpl struct {
@@ -108,4 +111,8 @@ func (r *CatalogRepositoryImpl) SaveAlias(ctx context.Context, a *models.Catalog
 		Columns:   []clause.Column{{Name: "project_id"}, {Name: "name"}},
 		DoUpdates: clause.AssignmentColumns([]string{"release_id", "expires_at", "updated_at"}),
 	}).Create(a).Error
+}
+
+func (r *CatalogRepositoryImpl) DeleteAlias(ctx context.Context, projectID uuid.UUID, name string) error {
+	return r.db.WithContext(ctx).Where("project_id = ? AND name = ?", projectID, name).Delete(&models.CatalogAlias{}).Error
 }

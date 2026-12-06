@@ -71,6 +71,13 @@ func TestCatalogWritesUseUpserts(t *testing.T) {
 	}
 
 	mock.ExpectBegin()
+	mock.ExpectExec(`DELETE FROM "catalog_aliases" WHERE project_id = \$1 AND name = \$2`).WillReturnResult(sqlmock.NewResult(0, 0))
+	mock.ExpectCommit()
+	if err := r.DeleteAlias(ctx, uuid.New(), "gone"); err != nil {
+		t.Fatalf("deleting a missing alias is not an error: %v", err)
+	}
+
+	mock.ExpectBegin()
 	mock.ExpectExec(`INSERT INTO "catalog_releases".*"env"`).WillReturnResult(sqlmock.NewResult(1, 1))
 	mock.ExpectCommit()
 	if err := r.SaveRelease(ctx, &models.CatalogRelease{ID: uuid.New()}); err != nil {

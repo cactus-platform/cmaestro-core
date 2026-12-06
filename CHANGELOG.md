@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.14.0...v1.15.0) (2026-12-06)
+
+
+### Features
+
+* adds api tokens stored by hash ([136c1a7](https://github.com/cactus-platform/cmaestro-core/commit/136c1a751f3bc00cd9b14d50a4b988443d6b9c97))
+
 # [1.14.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.13.0...v1.14.0) (2026-12-06)
 
 

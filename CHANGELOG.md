@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.12.0...v1.13.0) (2026-12-06)
+
+
+### Features
+
+* adds project bindings between repositories and git remotes ([0fbe12a](https://github.com/cactus-platform/cmaestro-core/commit/0fbe12ac8a45b80b3653ed95ac4f1dd56f462861))
+
 # [1.12.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.11.0...v1.12.0) (2026-12-05)
 
 

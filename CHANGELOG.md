@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.15.0...v1.16.0) (2026-12-07)
+
+
+### Features
+
+* adds project rename, delete and alias listing, and prefix deletion ([a56ad9c](https://github.com/cactus-platform/cmaestro-core/commit/a56ad9c8ad26a89acbf79d52558642ff276f59ee))
+
 # [1.15.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.14.0...v1.15.0) (2026-12-06)
 
 

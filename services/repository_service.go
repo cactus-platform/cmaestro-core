@@ -7,6 +7,7 @@ import (
 	"github.com/cactus-platform/cmaestro-core/models"
 	"github.com/cactus-platform/cmaestro-core/repositories"
 	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 )
 
 type RepositoryService interface {
@@ -73,6 +74,10 @@ func (s *RepositoryServiceImpl) applyStatus(
 	repository *models.Repository,
 ) error {
 	ingest, err := s.ingest.Get(ctx, repository)
+	if errors.Is(err, redis.Nil) {
+		// Never ingested (created without code): keep the stored status.
+		return nil
+	}
 	if err != nil {
 		return err
 	}

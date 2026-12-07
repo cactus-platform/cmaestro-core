@@ -8,6 +8,7 @@ import (
 	"github.com/cactus-platform/cmaestro-core/models"
 	"github.com/cactus-platform/cmaestro-core/repositories"
 	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 )
 
 type fakeRepositoryRepository struct {
@@ -151,3 +152,13 @@ func TestRepositoryServicePropagatesErrors(t *testing.T) {
 }
 
 var _ repositories.RepositoryRepository = (*fakeRepositoryRepository)(nil)
+
+func TestRepositoryServiceKeepsStoredStatusWhenNeverIngested(t *testing.T) {
+	stored := []*models.Repository{{ID: uuid.New(), Status: "empty"}}
+	service := NewRepositoryService(&fakeRepositoryRepository{repositories: stored}, &fakeRepositoryIngestReader{err: redis.Nil})
+
+	got, err := service.List(context.Background())
+	if err != nil || len(got) != 1 || got[0].Status != "empty" {
+		t.Fatalf("List() = %+v, %v", got, err)
+	}
+}

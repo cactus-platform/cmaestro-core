@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/cactus-platform/cmaestro-core/models"
+	"github.com/google/uuid"
 )
 
 type IngestService interface {
@@ -81,14 +82,17 @@ func (s *IngestServiceImpl) Update(ctx context.Context, repository *models.Repos
 		return err
 	}
 
-	if len(repository.Artifacts) == 0 {
-		return errors.New("no artifacts defined")
+	// A project created without code has no upload: a git push to it still has a
+	// status to record.
+	var revision uuid.UUID
+	if len(repository.Artifacts) > 0 {
+		revision = repository.Artifacts[0].ID
 	}
 
 	now := time.Now().UTC()
 	value, err := json.Marshal(models.Ingest{
 		RepositoryID: repository.ID,
-		Revision:     repository.Artifacts[0].ID,
+		Revision:     revision,
 		Status:       status,
 		UpdatedAt:    now,
 	})

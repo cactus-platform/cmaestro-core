@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.16.0...v1.17.0) (2026-12-26)
+
+
+### Features
+
+* deletes the binding of a project ([7ab0511](https://github.com/cactus-platform/cmaestro-core/commit/7ab051193b08a52fafed1f55ecd219e4777c5c63))
+
 # [1.16.0](https://github.com/cactus-platform/cmaestro-core/compare/v1.15.0...v1.16.0) (2026-12-07)
 
 

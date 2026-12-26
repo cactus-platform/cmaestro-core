@@ -44,3 +44,20 @@ func TestSaveBindingUpserts(t *testing.T) {
 		t.Fatal("nil binding must fail")
 	}
 }
+
+func TestDeleteBinding(t *testing.T) {
+	c, mock := newMockClient(t)
+	repo := uuid.New()
+	for _, rows := range []int64{1, 0} {
+		mock.ExpectBegin()
+		mock.ExpectExec(`DELETE FROM "project_bindings" WHERE repository_id = \$1`).WithArgs(repo).WillReturnResult(sqlmock.NewResult(0, rows))
+		mock.ExpectCommit()
+	}
+	b := NewBindingRepository(c)
+	if err := b.DeleteBinding(context.Background(), repo); err != nil {
+		t.Fatal(err)
+	}
+	if err := b.DeleteBinding(context.Background(), repo); !errors.Is(err, ErrBindingNotFound) {
+		t.Fatalf("err = %v", err)
+	}
+}

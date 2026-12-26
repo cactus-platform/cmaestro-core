@@ -20,6 +20,8 @@ type BindingRepository interface {
 	BindingByProject(ctx context.Context, repositoryID uuid.UUID) (*models.ProjectBinding, error)
 	// SaveBinding creates the binding of a project or replaces its remote.
 	SaveBinding(ctx context.Context, binding *models.ProjectBinding) error
+	// DeleteBinding removes the binding of a project, or answers ErrBindingNotFound.
+	DeleteBinding(ctx context.Context, repositoryID uuid.UUID) error
 }
 
 type BindingRepositoryImpl struct {
@@ -58,4 +60,12 @@ func (r *BindingRepositoryImpl) SaveBinding(ctx context.Context, b *models.Proje
 		Columns:   []clause.Column{{Name: "repository_id"}},
 		DoUpdates: clause.AssignmentColumns([]string{"provider", "owner", "name", "updated_at"}),
 	}).Create(b).Error
+}
+
+func (r *BindingRepositoryImpl) DeleteBinding(ctx context.Context, repositoryID uuid.UUID) error {
+	res := r.db.WithContext(ctx).Where("repository_id = ?", repositoryID).Delete(&models.ProjectBinding{})
+	if res.Error == nil && res.RowsAffected == 0 {
+		return ErrBindingNotFound
+	}
+	return res.Error
 }
